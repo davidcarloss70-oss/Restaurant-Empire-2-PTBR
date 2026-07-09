@@ -20,12 +20,13 @@ sys.path.insert(0, BASE_DIR)
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("green")
 
-CONFIG_FILE       = os.path.join(BASE_DIR, "app_config.json")
-CACHE_FILE        = os.path.join(BASE_DIR, "translation_cache.json")
-CACHE_BACKUP_FILE = os.path.join(BASE_DIR, "translation_cache.backup.json")
+CONFIG_FILE       = os.path.join(BASE_DIR, "config", "app_config.json")
+CACHE_FILE        = os.path.join(BASE_DIR, "data", "translation_cache.json")
+CACHE_BACKUP_FILE = os.path.join(BASE_DIR, "data", "translation_cache.backup.json")
+CACHE_ORIGINAL_FILE = os.path.join(BASE_DIR, "data", "translation_cache.original.json")
 
 # Scripts que geram os arquivos binários a partir do cache
-SCRIPTS = ["translate_all_safe.py", "translate_std_set.py", "translate_tutorials.py"]
+SCRIPTS = [os.path.join("src", "translate_all_safe.py"), os.path.join("src", "translate_std_set.py"), os.path.join("src", "translate_tutorials.py")]
 
 # ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -154,15 +155,16 @@ class App(ctk.CTk):
 
         self._sidebar_btn(side, "📝  Editor de Textos",   1, lambda: self.show_view("editor"))
         self._sidebar_btn(side, "📦  Patch Original",      2, lambda: self.show_view("patch"))
-        self._sidebar_btn(side, "📋  Console Log",         3, lambda: self.show_view("log"))
+        self._sidebar_btn(side, "🛡️  Backup Inglês Seguro", 3, self.backup_english_secure)
+        self._sidebar_btn(side, "📋  Console Log",         4, lambda: self.show_view("log"))
 
         ctk.CTkFrame(side, height=2, fg_color="gray40").grid(
-            row=4, column=0, sticky="ew", padx=15, pady=10)
+            row=5, column=0, sticky="ew", padx=15, pady=10)
 
         ctk.CTkButton(side, text="↩️  Restaurar Inglês",
                       fg_color="#c0392b", hover_color="#a93226",
-                      command=self.restore_english).grid(
-            row=5, column=0, padx=15, pady=(5, 20), sticky="s")
+                      command=self.restore_english_secure).grid(
+            row=6, column=0, padx=15, pady=(5, 20), sticky="s")
 
         # ── MAIN AREA ────────────────────────────────────────────────────────
         self.main_frame = ctk.CTkFrame(self, fg_color="transparent")
@@ -251,9 +253,13 @@ class App(ctk.CTk):
             text="Selecione um texto acima para editar", text_color="gray")
         self.lbl_editing.grid(row=0, column=0, sticky="w")
 
-        ctk.CTkButton(bak_row, text="🔄  Restaurar Cache Backup",
-                      width=190, fg_color="#7d3c98", hover_color="#6c3483",
+        ctk.CTkButton(bak_row, text="🔄  Cache Backup Manual",
+                      width=160, fg_color="#7d3c98", hover_color="#6c3483",
                       command=self.restore_cache_backup).grid(row=0, column=1, padx=(8, 0))
+
+        ctk.CTkButton(bak_row, text="🏭  Cache Original (Fábrica)",
+                      width=160, fg_color="#d35400", hover_color="#ba4a00",
+                      command=self.restore_cache_original).grid(row=0, column=2, padx=(8, 0))
 
         self.txt_edit = ctk.CTkTextbox(ef, height=65)
         self.txt_edit.grid(row=1, column=0, sticky="ew", padx=10, pady=4)
@@ -481,6 +487,27 @@ class App(ctk.CTk):
         except Exception as e:
             messagebox.showerror("Erro", f"Falha ao restaurar backup: {e}")
 
+    def restore_cache_original(self):
+        if not os.path.exists(CACHE_ORIGINAL_FILE):
+            messagebox.showinfo("Arquivo não encontrado",
+                "Nenhum cache original de fábrica encontrado.\n"
+                "O arquivo translation_cache.original.json deveria estar na pasta data.")
+            return
+        if not messagebox.askyesno("Restaurar Cache Original",
+            "Isso vai apagar todas as suas edições e voltar para a tradução original que veio no patch.\n\n"
+            "Tem certeza de que deseja zerar suas modificações?"):
+            return
+        try:
+            shutil.copy2(CACHE_ORIGINAL_FILE, CACHE_FILE)
+            with open(CACHE_FILE, "r", encoding="utf-8") as f:
+                self.cache_data = json.load(f)
+            self.filtered_keys = list(self.cache_data.keys())
+            self.render_list()
+            self.lbl_editing.configure(
+                text="🏭  Cache restaurado para a versão de fábrica!", text_color="#d35400")
+        except Exception as e:
+            messagebox.showerror("Erro", f"Falha ao restaurar cache original: {e}")
+
     # ── Apply cache edits (runs Python scripts) ───────────────────────────────
 
     def apply_cache_edits(self):
@@ -679,6 +706,93 @@ class App(ctk.CTk):
                     restored += 1
         redir.write(f"\n✅  {restored} arquivo(s) restaurados para inglês.\n")
 
+    # ── Secure Backup & Restore ───────────────────────────────────────────────
+
+    def backup_english_secure(self):
+        game_path = self.get_game_path()
+        if not game_path or not os.path.isdir(game_path):
+            messagebox.showerror("Erro", "Configure a pasta do jogo primeiro!")
+            return
+
+        if not messagebox.askyesno("Backup Seguro do Inglês",
+            "Esta ação vai varrer a pasta do seu jogo em busca dos arquivos originais em inglês (.bak) "
+            "e guardá-los de forma blindada dentro da pasta 'data/game_originals' do aplicativo.\n\n"
+            "Dessa forma, mesmo que você desinstale ou exclua os arquivos do jogo, você terá "
+            "os arquivos base seguros localmente.\n\n"
+            "Deseja fazer isso agora?"):
+            return
+
+        self.show_view("log")
+        self.log_textbox.configure(state="normal")
+        self.log_textbox.insert("end", "=== FAZENDO BACKUP SEGURO DOS ARQUIVOS EM INGLÊS ===\n\n")
+        threading.Thread(target=self._do_secure_backup, args=(game_path,), daemon=True).start()
+
+    def _do_secure_backup(self, game_path):
+        redir = RedirectText(self.log_textbox)
+        backup_dir = os.path.join(BASE_DIR, "data", "game_originals")
+        os.makedirs(backup_dir, exist_ok=True)
+        backed_up = 0
+        for root, dirs, files in os.walk(game_path):
+            for fname in files:
+                if not fname.endswith(".bak"):
+                    continue
+                bak = os.path.join(root, fname)
+                rel = os.path.relpath(bak, game_path)
+                dest = os.path.join(backup_dir, rel)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                
+                shutil.copy2(bak, dest)
+                redir.write(f"  🛡️  Salvo: {rel}\n")
+                backed_up += 1
+        redir.write(f"\n✅  {backed_up} arquivo(s) salvos em segurança no aplicativo.\n")
+
+    def restore_english_secure(self):
+        game_path = self.get_game_path()
+        if not game_path or not os.path.isdir(game_path):
+            messagebox.showerror("Erro", "Configure a pasta do jogo primeiro!")
+            return
+
+        if not messagebox.askyesno("Restaurar Inglês (Seguro)",
+            "Isso vai restaurar os arquivos originais em inglês.\n\n"
+            "O aplicativo tentará primeiro usar o seu Backup Seguro Local (game_originals) e, "
+            "se não encontrar, tentará usar os arquivos (.bak) que estão na pasta do jogo.\n\n"
+            "O cache de tradução não será modificado.\n\n"
+            "Tem certeza?"):
+            return
+
+        self.show_view("log")
+        self.log_textbox.configure(state="normal")
+        self.log_textbox.insert("end", "=== RESTAURANDO INGLÊS (MODO SEGURO) ===\n\n")
+        threading.Thread(target=self._do_restore_secure, args=(game_path,), daemon=True).start()
+
+    def _do_restore_secure(self, game_path):
+        redir = RedirectText(self.log_textbox)
+        backup_dir = os.path.join(BASE_DIR, "data", "game_originals")
+        restored = 0
+        
+        # Lista arquivos a partir dos .bak no game path, ou a partir do backup_dir
+        # Primeiro, vamos identificar o que precisamos restaurar a partir dos .txr e .res presentes
+        for root, dirs, files in os.walk(game_path):
+            for fname in files:
+                if fname.endswith(".txr") or fname.endswith(".res"):
+                    orig_game_file = os.path.join(root, fname)
+                    rel = os.path.relpath(orig_game_file, game_path)
+                    
+                    # Procura no Backup Seguro
+                    secure_bak = os.path.join(backup_dir, rel + ".bak")
+                    # Procura no Jogo
+                    local_bak = orig_game_file + ".bak"
+                    
+                    if os.path.exists(secure_bak):
+                        shutil.copy2(secure_bak, orig_game_file)
+                        redir.write(f"  🛡️  Restaurado (Seguro): {rel}\n")
+                        restored += 1
+                    elif os.path.exists(local_bak):
+                        shutil.copy2(local_bak, orig_game_file)
+                        redir.write(f"  ↩️  Restaurado (Local): {rel}\n")
+                        restored += 1
+
+        redir.write(f"\n✅  {restored} arquivo(s) restaurados para inglês.\n")
 
 if __name__ == "__main__":
     app = App()

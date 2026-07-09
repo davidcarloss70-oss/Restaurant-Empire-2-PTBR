@@ -16,7 +16,7 @@ def build_app():
         "--noconsole",
         "--onefile",
         "--name", "RE2_Tradutor_UI",
-        "app.py"
+        "main.py"
     ]
     
     try:

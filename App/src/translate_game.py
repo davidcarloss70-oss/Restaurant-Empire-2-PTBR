@@ -5,8 +5,10 @@ import shutil
 import time
 from deep_translator import GoogleTranslator
 
-# Tenta carregar o caminho do jogo do app_config.json
-app_config_path = "app_config.json"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+app_config_path = os.path.join(BASE_DIR, "config", "app_config.json")
+CACHE_FILE = os.path.join(BASE_DIR, "data", "translation_cache.json")
+
 GAME_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Restaurant Empire 2"
 if os.path.exists(app_config_path):
     try:
@@ -19,8 +21,6 @@ if os.path.exists(app_config_path):
 
 RESOURCE_DIR = os.path.join(GAME_DIR, "resource")
 SCRIPT_EXTRACTED_DIR = os.path.join(GAME_DIR, "script", "extracted")
-
-CACHE_FILE = "translation_cache.json"
 
 # Override dictionary for months, days, and time units
 OVERRIDE_DICT = {
