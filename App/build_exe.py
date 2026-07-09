@@ -15,6 +15,7 @@ def build_app():
         "pyinstaller",
         "--noconsole",
         "--onefile",
+        "--distpath", ".",
         "--name", "RE2_Tradutor_UI",
         "main.py"
     ]
