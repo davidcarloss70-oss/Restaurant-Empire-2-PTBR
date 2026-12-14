@@ -22,6 +22,7 @@ Na seção [b]Assets[/b], baixe apenas [b]RE2_Editor_PTBR.exe[/b]. Ele já inclu
 [/olist]
 Se o editor já indicar [b]PT-BR[/b], você pode editar as falas sem reinstalar. Na GOG, encontre re2.exe em [b]Gerenciar instalação → Exibir pasta[/b].
 
+[h1]Editor 2.0, backups e restauração[/h1]
 [h2]Como corrigir uma fala[/h2]
 Com o jogo fechado, selecione re2.exe no editor. Pesquise pelo número do bloco, pelo cenário ou por uma palavra em português ou inglês. Por exemplo, procure por [i]receita[/i] e escolha a fala na lista.
 
@@ -39,4 +40,7 @@ Prefere instalar manualmente? Use o ZIP da sua loja e siga as [url=https://githu
 [h2]Encontrou um erro?[/h2]
 Deixe um comentário com a versão do jogo, a campanha, o cenário e o trecho que precisa de correção. Se puder, inclua o número do bloco ou uma captura de tela. Ainda não testamos todas as missões e resoluções.
 
-Tradução de davidcarloss com auxílio de inteligência artificial. Bom jogo e bom apetite!
+[h2]Para quem quer contribuir[/h2]
+A tradução e a revisão tiveram auxílio de inteligência artificial. As dicas usam texto sem acentos por causa da fonte do jogo. O editor de diálogos usa C# e mantém os textos em Windows-1252.
+
+No [url=https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR]repositório do projeto[/url], a pasta [b]Editor[/b] contém o código e os testes. Em [b]Traducao[/b] ficam os textos, os rótulos e o gerador. Os ZIPs ficam em [b]Pacotes[/b] e a documentação em [b]Docs[/b].
