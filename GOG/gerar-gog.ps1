@@ -3,11 +3,18 @@
 param(
     [Parameter(Mandatory)][string]$Jogo,
     [string]$Saida = "$PSScriptRoot\RE2_PTBR_GOG_1.26.zip",
+    [switch]$Steam,
     [switch]$Conferir
 )
 $ErrorActionPreference = 'Stop'
 $cp = [Text.Encoding]::GetEncoding(1252,[Text.EncoderFallback]::ExceptionFallback,[Text.DecoderFallback]::ExceptionFallback)
 $map = Get-Content -LiteralPath "$PSScriptRoot\gog.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
+if ($Steam) {
+    if (!$PSBoundParameters.ContainsKey("Saida")) { $Saida = "$PSScriptRoot\..\Steam\RE2_PTBR_Steam_27309364.zip" }
+    $extras = Get-Content -LiteralPath "$PSScriptRoot\..\Steam\steam.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
+    if ($extras.Count -ne 5) { throw "Manifesto Steam incompleto" }
+    foreach ($k in $extras.Keys) { $map[$k] = $extras[$k] }
+}
 $root = (Resolve-Path -LiteralPath $Jogo).Path
 if ($map.Count -ne 43) { throw 'Manifesto incompleto' }
 function Get-Marcadores([string]$texto) {
@@ -19,7 +26,7 @@ foreach ($arq in $map.Keys) {
     $entrada = Join-Path $root $arq
     $dados = $map[$arq]
     if ((Get-FileHash -Algorithm MD5 -LiteralPath $entrada).Hash -ne $dados.original) {
-        throw "Original incompatível em $arq. Use a versão limpa em inglês da GOG 1.26."
+        throw "Original incompatível em $arq. Use a versão limpa em inglês da loja selecionada."
     }
     $bytes = [IO.File]::ReadAllBytes($entrada)
     if ($arq -eq 'resource\std.set') {

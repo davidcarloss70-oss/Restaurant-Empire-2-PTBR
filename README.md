@@ -1,35 +1,55 @@
 # Restaurant Empire II em português do Brasil
 
-## GOG Galaxy 1.26
+**[Baixar o instalador e editor 2.0 para Windows](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/releases/download/2.0/RE2_Editor_PTBR.exe)** · [Ver todos os downloads](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/releases/tag/2.0)
 
-**[Baixar a tradução para GOG 1.26](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/raw/refs/heads/main/GOG/RE2_PTBR_GOG_1.26.zip)** · [Arquivos de manutenção e testes](GOG/)
+A tradução funciona na **Steam 1.30** e na **GOG 1.26**. O EXE contém as duas traduções, identifica a edição pelos arquivos e funciona offline. Para a instalação manual, escolha o ZIP da sua loja. Cinco arquivos diferem entre as versões, inclusive a base de dados de receitas e itens.
 
-Este pacote foi preparado com a edição em inglês da GOG, build `60145190258452323`. Ele já inclui a tradução das duas campanhas. Não precisa instalar o patch antigo primeiro.
+| Edição em inglês | Build testada | Instalação manual |
+| --- | --- | --- |
+| Steam 1.30 | `27309364` | [ZIP da Steam](Steam/RE2_PTBR_Steam_27309364.zip?raw=true) |
+| GOG Galaxy 1.26 | `60145190258452323` | [ZIP da GOG](GOG/RE2_PTBR_GOG_1.26.zip?raw=true) |
 
-### Instalação
+## Instalação com o EXE
 
-1. Feche o jogo. Se você tiver mods, faça uma cópia deles. Se já usou o pacote antigo, use **Gerenciar instalação → Verificar / Reparar** no Galaxy para recuperar os arquivos da GOG antes de aplicar a nova tradução.
-2. Em **Gerenciar instalação → Exibir pasta**, localize a pasta que contém `re2.exe`.
-3. Extraia o ZIP em uma pasta separada. Copie as pastas `resource`, `script` e `tutorial` para a pasta de `re2.exe`, mescle as pastas e confirme a substituição dos arquivos.
-4. Para traduzir os botões, mantenha `Traduzir-botoes.ps1` e `rotulos.json.gz` juntos na pasta extraída. Abra o PowerShell nessa pasta e execute o comando abaixo, ajustando o caminho se necessário.
+1. Feche o jogo. Guarde uma cópia de outros mods. Comece com o jogo em inglês e os arquivos originais da loja.
+2. Abra `RE2_Editor_PTBR.exe`, clique em **Escolher pasta** e selecione `re2.exe`. Na Steam, use **Gerenciar → Explorar arquivos locais**. No Galaxy, use **Gerenciar instalação → Exibir pasta**.
+3. Confira a edição identificada e clique em **Instalar tradução e botões**. O programa só libera a instalação depois de conferir os 46 arquivos.
+4. Abra o jogo pela loja e escolha **Novo jogo**. Se a tradução já estiver instalada, o editor permite consultar e alterar as falas diretamente.
+
+O editor usa o .NET Framework 4.8 do Windows. Não precisa de Python ou do ZIP separado. O executável não tem assinatura digital. Consulte os hashes no release.
+
+## Edição de diálogos e restauração
+
+Pesquise pelo número do bloco, cenário ou texto em inglês ou português. Edite o campo em português e clique em **Salvar fala no jogo** antes de mudar de fala. Preserve os marcadores, inclusive `_`, `$` e `\n`. O editor rejeita marcadores incompatíveis e caracteres que o jogo não consegue ler.
+
+Os backups ficam em `%LOCALAPPDATA%\RE2-PTBR`, separados por pasta do jogo. **Restaurar inglês** requer o backup original feito pelo editor nessa instalação. Se você instalou manualmente ou perdeu o backup, verifique a integridade dos arquivos na loja. Isso pode substituir mods e alterações pessoais.
+
+## Instalação manual
+
+1. Feche o jogo e faça backup de outros mods. Extraia o ZIP em uma pasta separada. Copie as pastas `resource`, `script` e `tutorial` para a pasta de `re2.exe`, mescle as pastas e confirme a substituição dos arquivos.
+2. Para traduzir os botões, mantenha `Traduzir-botoes.ps1` e `rotulos.json.gz` juntos na pasta extraída. Abra o PowerShell nessa pasta e execute o comando abaixo, ajustando o caminho se necessário.
 
 ```powershell
 .\Traduzir-botoes.ps1 -Jogo 'C:\Program Files (x86)\GOG Galaxy\Games\Restaurant Empire II'
 ```
 
-5. Abra o jogo pelo Galaxy e clique em **Novo jogo**. Passe o mouse sobre as campanhas para conferir as sinopses em português.
+3. Abra o jogo pela loja e clique em **Novo jogo**. Passe o mouse sobre as campanhas para conferir as sinopses em português.
 
-Para voltar ao inglês, use **Verificar / Reparar**. O reparo também pode substituir outros mods. Os arquivos `.bak` do pacote antigo pertencem à versão anterior. Evite usar o aplicativo de tradução da Steam sobre a GOG.
+Na Steam, o caminho padrão é `C:\Program Files (x86)\Steam\steamapps\common\Restaurant Empire 2`. Aplique apenas o ZIP correspondente à sua loja.
 
 ### Cobertura da revisão
 
 - Os 3.459 blocos de diálogo foram revisados individualmente. Esta edição altera 2.409 blocos em relação ao primeiro pacote da GOG, com ajustes de nomes, vocabulário de cozinha, objetivos e valores de negociação.
-- As 177 dicas estão em português. A base conserva os dados da GOG fora dos campos de dica em inglês.
-- A interface inclui os comandos novos de sugestão de preço, seleção de chef e exclusão de receita, além da ajuda de vídeo e dos atalhos atualizados.
-- Foram testadas as aberturas das duas campanhas até os primeiros diálogos. Também foram verificados no jogo o menu principal, a seleção de campanha e o carregamento inicial em português. Os testes não cobrem todas as missões, resoluções e partidas salvas.
+- As 177 dicas estão em português. A base conserva os dados de cada loja fora dos campos de dica em inglês.
+- A tradução acompanha os recursos de cada edição, incluindo a escala da interface na Steam e a ajuda de sugestão de preço na GOG.
+- Na Steam 1.30, conferimos o carregamento, o menu, a seleção e as sinopses das duas campanhas. Na GOG 1.26, também conferimos o começo das duas campanhas. Os testes não cobrem todas as missões, resoluções ou partidas salvas.
 
 Para relatar um problema, informe a versão, o cenário e a fala ou tela em que ocorreu. Se possível, inclua uma captura de tela.
 
+## Manutenção
+
+O [código do editor](Editor/) inclui instruções de compilação e testes. O [gerador](GOG/gerar-gog.ps1) usa o manifesto comum da GOG e, com a opção `-Steam`, aplica as cinco substituições de [steam.json](Steam/steam.json).
+
 ## Steam | versão anterior
 
-O [patch original para Steam](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/raw/refs/heads/main/RE2_PTBR_Patch.zip) continua disponível. Consulte o [guia da Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3740389404) e a [documentação anterior](STEAM.md). As ferramentas antigas ficam em [App](App/). A atualização para GOG não foi validada na edição atual da Steam.
+O [patch original para Steam](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/raw/refs/heads/main/RE2_PTBR_Patch.zip) continua disponível. Consulte o [guia da Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3740389404) e a [documentação anterior](STEAM.md). As ferramentas antigas ficam em [App](App/). Use esses arquivos apenas para versões antigas.
