@@ -1,13 +1,16 @@
-# GOG 1.26 | Manutenção da tradução
+# Manutenção da tradução para Steam e GOG
 
 O arquivo `gog.json` contém os textos em português e os hashes dos 43 arquivos usados na geração. Os índices começam em zero. Em arquivos de texto, cada índice corresponde a uma linha. No arquivo binário STD.SET, corresponde a um registro da tabela de dicas.
 
-## Como reconstruir o pacote
+O arquivo `steam.json` substitui cinco entradas na Steam 1.30, build `27309364`. São elas `std.set`, `help.res`, `t_basic.txr`, `t_gameop.txr` e `t_tgame.txr`. As dicas preservam os dados de cada loja.
 
-Use o PowerShell 7.3 ou superior nesta pasta com uma instalação limpa em inglês da GOG. Escolha um nome de saída que ainda não exista.
+## Como reconstruir os pacotes
+
+Use o PowerShell 7.3 ou superior nesta pasta com uma instalação limpa em inglês da loja correspondente. Escolha um nome de saída que ainda não exista.
 
 ```powershell
-./gerar-gog.ps1 -Jogo 'C:\Program Files (x86)\GOG Galaxy\Games\Restaurant Empire II' -Saida "$PWD\teste.zip" -Conferir
+./Gerar-pacote.ps1 -Steam -Jogo 'C:\Program Files (x86)\Steam\steamapps\common\Restaurant Empire 2' -Saida "$PWD\teste-steam.zip" -Conferir
+./Gerar-pacote.ps1 -Jogo 'C:\Program Files (x86)\GOG Galaxy\Games\Restaurant Empire II' -Saida "$PWD\teste.zip" -Conferir
 ```
 
 O script lê a instalação sem gravar nela. Ele recusa originais divergentes e confere os identificadores, variáveis e marcadores. A opção `-Conferir` também compara cada resultado com o hash da tradução distribuída. Para editar, modifique os textos no JSON e omita essa opção ao gerar a versão de teste. Preserve as chaves e os marcadores. Após testar, atualize os hashes dos arquivos traduzidos antes de distribuir a nova versão.
@@ -31,6 +34,10 @@ O menu principal, a seleção de campanha e o carregamento inicial foram conferi
 - Conferir as etapas avançadas das duas campanhas, os concursos, as negociações e os tutoriais em diferentes resoluções.
 - Testar salvamento e carregamento durante as campanhas e no modo livre. Verificar compatibilidade antes de usar o patch em outra build.
 
-SHA-256 do ZIP publicado
+SHA-256 do ZIP da Steam
+
+`D7B7F1758C82B4C147EFF0734C09308C635B5D06313BDAA133631B7420E82EE6`
+
+SHA-256 do ZIP da GOG
 
 `7C5F9523ADFB2C883212369BFD0062ECFD741286CC5E3A3CEBFF1EC4F8CFCBEA`

@@ -6,8 +6,10 @@ A tradução funciona na **Steam 1.30** e na **GOG 1.26**. O EXE contém as duas
 
 | Edição em inglês | Build testada | Instalação manual |
 | --- | --- | --- |
-| Steam 1.30 | `27309364` | [ZIP da Steam](Steam/RE2_PTBR_Steam_27309364.zip?raw=true) |
-| GOG Galaxy 1.26 | `60145190258452323` | [ZIP da GOG](GOG/RE2_PTBR_GOG_1.26.zip?raw=true) |
+| Steam 1.30 | `27309364` | [ZIP da Steam](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/releases/download/2.0/RE2_PTBR_Steam_27309364.zip) |
+| GOG Galaxy 1.26 | `60145190258452323` | [ZIP da GOG](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/releases/download/2.0/RE2_PTBR_GOG_1.26.zip) |
+
+[Guia da comunidade Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3740389404) · [Instalação manual](#instalação-manual) · [Arquivos do projeto](#arquivos-do-projeto)
 
 ## Instalação com o EXE
 
@@ -26,7 +28,7 @@ Os backups ficam em `%LOCALAPPDATA%\RE2-PTBR`, separados por pasta do jogo. **Re
 
 ## Instalação manual
 
-1. Feche o jogo e faça backup de outros mods. Extraia o ZIP em uma pasta separada. Copie as pastas `resource`, `script` e `tutorial` para a pasta de `re2.exe`, mescle as pastas e confirme a substituição dos arquivos.
+1. Feche o jogo e faça backup de outros mods. Use o ZIP da sua loja e extraia em uma pasta separada. Copie as pastas `resource`, `script` e `tutorial` para a pasta de `re2.exe`, mescle as pastas e confirme a substituição dos arquivos.
 2. Para traduzir os botões, mantenha `Traduzir-botoes.ps1` e `rotulos.json.gz` juntos na pasta extraída. Abra o PowerShell nessa pasta e execute o comando abaixo, ajustando o caminho se necessário.
 
 ```powershell
@@ -46,10 +48,15 @@ Na Steam, o caminho padrão é `C:\Program Files (x86)\Steam\steamapps\common\Re
 
 Para relatar um problema, informe a versão, o cenário e a fala ou tela em que ocorreu. Se possível, inclua uma captura de tela.
 
-## Manutenção
+## Arquivos do projeto
 
-O [código do editor](Editor/) inclui instruções de compilação e testes. O [gerador](GOG/gerar-gog.ps1) usa o manifesto comum da GOG e, com a opção `-Steam`, aplica as cinco substituições de [steam.json](Steam/steam.json).
+| Pasta | Conteúdo |
+| --- | --- |
+| [Editor](Editor/) | Código em C#, compilação do EXE e testes de instalação e restauração |
+| [Traducao](Traducao/) | Textos, dados dos botões e gerador dos pacotes da Steam e da GOG |
+| [Pacotes](Pacotes/) | ZIPs de instalação manual incorporados ao editor |
+| [Docs](Docs/) | Guia da Steam e referências das versões anteriores |
 
-## Steam | versão anterior
+Para jogar, use o [release 2.0](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/releases/tag/2.0). As [versões anteriores](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/releases) continuam disponíveis para consulta.
 
-O [patch original para Steam](https://github.com/davidcarloss70-oss/Restaurant-Empire-2-PTBR/raw/refs/heads/main/RE2_PTBR_Patch.zip) continua disponível. Consulte o [guia da Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3740389404) e a [documentação anterior](STEAM.md). As ferramentas antigas ficam em [App](App/). Use esses arquivos apenas para versões antigas.
+Tradução de **davidcarloss** com auxílio de inteligência artificial.

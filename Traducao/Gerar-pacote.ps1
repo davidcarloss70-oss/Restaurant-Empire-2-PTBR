@@ -2,7 +2,7 @@
 # Recria o ZIP a partir dos originais locais, sem escrever na pasta do jogo.
 param(
     [Parameter(Mandatory)][string]$Jogo,
-    [string]$Saida = "$PSScriptRoot\RE2_PTBR_GOG_1.26.zip",
+    [string]$Saida = "$PSScriptRoot\..\Pacotes\RE2_PTBR_GOG_1.26.zip",
     [switch]$Steam,
     [switch]$Conferir
 )
@@ -10,8 +10,8 @@ $ErrorActionPreference = 'Stop'
 $cp = [Text.Encoding]::GetEncoding(1252,[Text.EncoderFallback]::ExceptionFallback,[Text.DecoderFallback]::ExceptionFallback)
 $map = Get-Content -LiteralPath "$PSScriptRoot\gog.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
 if ($Steam) {
-    if (!$PSBoundParameters.ContainsKey("Saida")) { $Saida = "$PSScriptRoot\..\Steam\RE2_PTBR_Steam_27309364.zip" }
-    $extras = Get-Content -LiteralPath "$PSScriptRoot\..\Steam\steam.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
+    if (!$PSBoundParameters.ContainsKey("Saida")) { $Saida = "$PSScriptRoot\..\Pacotes\RE2_PTBR_Steam_27309364.zip" }
+    $extras = Get-Content -LiteralPath "$PSScriptRoot\steam.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
     if ($extras.Count -ne 5) { throw "Manifesto Steam incompleto" }
     foreach ($k in $extras.Keys) { $map[$k] = $extras[$k] }
 }

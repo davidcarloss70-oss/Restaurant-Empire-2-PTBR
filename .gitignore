@@ -1,0 +1,8 @@
+/Arquivo-local/
+/Revisao-PTBR/
+/Editor/*.exe
+/Editor/*.pdb
+__pycache__/
+*.pyc
+*.bak
+*.log
