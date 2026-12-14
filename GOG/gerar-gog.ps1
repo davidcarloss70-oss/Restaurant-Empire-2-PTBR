@@ -56,6 +56,7 @@ foreach ($arq in $map.Keys) {
     if ($Conferir -and [Convert]::ToHexString([Security.Cryptography.MD5]::HashData($bytes)) -ne $dados.traduzido) { throw "Resultado inesperado em $arq" }
     $itens[$arq] = $bytes
 }
+foreach ($nome in "Traduzir-botoes.ps1","rotulos.json.gz") { $itens[$nome] = [IO.File]::ReadAllBytes("$PSScriptRoot\$nome") }
 $saidaAbs = [IO.Path]::GetFullPath($Saida)
 if (!$saidaAbs.EndsWith('.zip') -or $saidaAbs.StartsWith($root.TrimEnd('\') + '\',[StringComparison]::OrdinalIgnoreCase)) { throw 'Escolha um ZIP fora da pasta do jogo.' }
 $zip = [IO.Compression.ZipFile]::Open($saidaAbs,[IO.Compression.ZipArchiveMode]::Create)

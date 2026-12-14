@@ -10,17 +10,23 @@ Este pacote foi preparado com a edição em inglês da GOG, build `6014519025845
 
 1. Feche o jogo. Se você tiver mods, faça uma cópia deles. Se já usou o pacote antigo, use **Gerenciar instalação → Verificar / Reparar** no Galaxy para recuperar os arquivos da GOG antes de aplicar a nova tradução.
 2. Em **Gerenciar instalação → Exibir pasta**, localize a pasta que contém `re2.exe`.
-3. Extraia o conteúdo do ZIP nessa pasta, mescle `resource`, `script` e `tutorial` e confirme a substituição dos arquivos.
-4. Abra o jogo pelo Galaxy. Clique em **New Game** e passe o mouse sobre as campanhas para ver as sinopses em português.
+3. Extraia o ZIP em uma pasta separada. Copie as pastas `resource`, `script` e `tutorial` para a pasta de `re2.exe`, mescle as pastas e confirme a substituição dos arquivos.
+4. Para traduzir os botões, mantenha `Traduzir-botoes.ps1` e `rotulos.json.gz` juntos na pasta extraída. Abra o PowerShell nessa pasta e execute o comando abaixo, ajustando o caminho se necessário.
+
+```powershell
+.\Traduzir-botoes.ps1 -Jogo 'C:\Program Files (x86)\GOG Galaxy\Games\Restaurant Empire II'
+```
+
+5. Abra o jogo pelo Galaxy e clique em **Novo jogo**. Passe o mouse sobre as campanhas para conferir as sinopses em português.
 
 Para voltar ao inglês, use **Verificar / Reparar**. O reparo também pode substituir outros mods. Os arquivos `.bak` do pacote antigo pertencem à versão anterior. Evite usar o aplicativo de tradução da Steam sobre a GOG.
 
 ### Cobertura da revisão
 
-- A revisão altera 212 falas do roteiro anterior, com ajustes de nomes, vocabulário de cozinha, objetivos e valores de negociação.
+- Os 3.459 blocos de diálogo foram revisados individualmente. Esta edição altera 2.409 blocos em relação ao primeiro pacote da GOG, com ajustes de nomes, vocabulário de cozinha, objetivos e valores de negociação.
 - As 177 dicas estão em português. A base conserva os dados da GOG fora dos campos de dica em inglês.
 - A interface inclui os comandos novos de sugestão de preço, seleção de chef e exclusão de receita, além da ajuda de vídeo e dos atalhos atualizados.
-- Foram testadas as aberturas das duas campanhas até os primeiros diálogos. A seleção de campanha, alguns botões do menu e as telas de carregamento ainda exibem inglês. Os testes não cobrem todas as missões, resoluções e partidas salvas.
+- Foram testadas as aberturas das duas campanhas até os primeiros diálogos. Também foram verificados no jogo o menu principal, a seleção de campanha e o carregamento inicial em português. Os testes não cobrem todas as missões, resoluções e partidas salvas.
 
 Para relatar um problema, informe a versão, o cenário e a fala ou tela em que ocorreu. Se possível, inclua uma captura de tela.
 
